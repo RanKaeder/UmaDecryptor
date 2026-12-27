@@ -36,6 +36,14 @@ public class UmaDatabaseKeyManager
         0x37, 0x24, 0x53
     };
 
+    // UMA数据库解密密钥 - 台湾服务器（10字节，需要与BaseKey进行XOR）
+    // 十个 'x' (0x78) 与 DATABASE_BASE_KEY 异或后得到:
+    // 89 08 B6 DC A7 B6 DB 99 DD A0
+    private static readonly byte[] DATABASE_KEY_TW = new byte[10]
+    {
+        0x78, 0x78, 0x78, 0x78, 0x78, 0x78, 0x78, 0x78, 0x78, 0x78
+    };
+
     public UmaDatabaseKeyManager(ILogger<UmaDatabaseKeyManager> logger)
     {
         _logger = logger;
@@ -51,6 +59,7 @@ public class UmaDatabaseKeyManager
         {
             Region.Global => DATABASE_KEY_GLOBAL,
             Region.Japan => DATABASE_KEY_JAPAN,
+            Region.TW => DATABASE_KEY_TW,
             _ => DATABASE_KEY_JAPAN
         };
 

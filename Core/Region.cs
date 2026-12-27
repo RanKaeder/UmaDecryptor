@@ -13,5 +13,10 @@ public enum Region
     /// <summary>
     /// 国际服务器 (Global)
     /// </summary>
-    Global = 1
+    Global = 1,
+
+    /// <summary>
+    /// 台湾服务器 (TW)
+    /// </summary>
+    TW = 2
 }

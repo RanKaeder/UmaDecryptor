@@ -6,7 +6,7 @@ UMA赛马娘游戏数据解密工具 - 一个功能完整的.NET 8控制台应�
 
 ### 核心能力
 - **📋 完整数据库解密**: 解密 meta 数据库，保留所有表结构和数据（包括赛马数据等）
-- **🌍 多区域支持**: 支持日服和Global国际服，自动使用对应的解密密钥
+- **🌍 多区域支持**: 支持日服、Global国际服和台服，自动使用对应的解密密钥
 - **🔓 资源文件解密**: 解密游戏资源文件（AssetBundle等），支持任意目录结构
 - **📁 目录批处理**: 一键处理整个游戏数据目录
 - **⚡ 增量更新**: 智能跳过已存在文件，游戏更新后只处理新增内容
@@ -24,6 +24,9 @@ UmaDecryptor.exe uma-dir -i "C:\Users\User\AppData\LocalLow\Cygames\umamusume" -
 
 # Global国际服解密
 UmaDecryptor.exe uma-dir -i "C:\Games\UMA_Global" -o "C:\Games\UMA_Global_Decrypted" -r Global
+
+# 台服解密
+UmaDecryptor.exe uma-dir -i "C:\Games\UMA_TW" -o "C:\Games\UMA_TW_Decrypted" -r TW
 
 # 全量模式（覆盖所有已存在文件）
 UmaDecryptor.exe uma-dir -i "C:\Games\UMA" -o "C:\Games\UMA_Decrypted" --overwrite
@@ -53,6 +56,9 @@ UmaDecryptor.exe decrypt-db -i meta -o meta_decrypted
 # Global国际服解密
 UmaDecryptor.exe decrypt-db -i meta -o meta_global -r Global
 
+# 台服解密
+UmaDecryptor.exe decrypt-db -i meta -o meta_tw -r TW -v
+
 # 使用自定义密钥
 UmaDecryptor.exe decrypt-db -i meta -o meta_decrypted -k "9C2BAB97BCF8C0C4..."
 
@@ -64,7 +70,7 @@ UmaDecryptor.exe decrypt-db -i meta -o meta_decrypted -v
 - ✅ **完整数据库**: 读取所有表，包括全部文件加密数据
 - ✅ **表结构保持**: 完整重建所有表结构和索引
 - ✅ **标准输出**: 生成标准SQLite文件，可用任何SQLite工具打开
-- ✅ **多区域支持**: 支持日服和Global服，使用 `-r` 参数指定
+- ✅ **多区域支持**: 支持日服、Global服和台服，使用 `-r` 参数指定
 
 #### 3. `decrypt-dat` - 资源文件解密 🗂️
 解密资源文件夹，支持任意目录结构，不限于标准的dat文件夹格式。
@@ -94,6 +100,11 @@ UmaDecryptor.exe decrypt-dat -i "C:\Game\dat" -o "C:\Game\dat_decrypted" -m "met
 - ⚡ **增量更新**: 默认跳过已存在文件，提升处理效率
 
 ## 🆕 更新日志
+
+### v1.2.2 (2026-12-28)
+- 🌏 **新增台服支持**: `Region.TW` 与 `DATABASE_KEY_TW`，`uma-dir` / `decrypt-db` / `decrypt-dat` 均支持 `-r TW`
+- 🔐 **台服密钥生成**: 十个 `0x78` 与 `DATABASE_BASE_KEY` 经 `GenerateFinalKey` 异或得到 `8908b6dca7b6db99dda0`
+- 🧪 **台服 meta 实测通过**: 真实台服 `meta`（156,053,504 字节）解密为 76,808,192 字节标准 SQLite 数据库，4 张表共 902,204 行全部读取并写入，完整性校验通过
 
 ### v1.2.0 (2025-11-12)
 - 🌍 **添加Global服务器支持**: 完整支持国际服数据解密

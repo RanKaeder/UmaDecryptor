@@ -171,6 +171,7 @@ public class DecryptDatService
         try
         {
             db = Sqlite3MC.Open(metaPath);
+            Sqlite3MC.MC_Config(db, "cipher", 3);
             Sqlite3MC.Key_SetBytes(db, keyBytes);
 
             // 测试数据库连接
